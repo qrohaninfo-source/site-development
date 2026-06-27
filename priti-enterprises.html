@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priti Enterprises – Cooling Tower & ETP Solutions</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #1a3264;
+    --blue: #2563eb;
+    --light-blue: #5ab4ff;
+    --white: #ffffff;
+  }
+  body { font-family: 'Segoe UI', Arial, sans-serif; color: #333; }
+
+  /* ── TOP BAR ── */
+  .top-bar {
+    background: var(--navy);
+    color: #fff;
+    padding: 7px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+  .tb-left { display: flex; align-items: center; gap: 7px; }
+  .tb-right { display: flex; align-items: center; gap: 28px; }
+  .tb-item  { display: flex; align-items: center; gap: 7px; }
+
+  /* ── HEADER ── */
+  .header {
+    background: #fff;
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8edf5;
+  }
+  .logo-wrap { display: flex; align-items: center; gap: 16px; }
+  .logo-divider { width: 2px; height: 56px; background: var(--navy); opacity: .6; }
+  .brand-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    letter-spacing: -.3px;
+  }
+  .brand-sub { font-size: 14px; color: #666; margin-top: 2px; }
+  .hdr-phone { display: flex; align-items: center; gap: 14px; }
+  .phone-circle {
+    width: 48px; height: 48px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .hdr-phone small { display: block; font-size: 12px; color: #888; }
+  .hdr-phone strong { font-size: 22px; font-weight: 700; color: var(--navy); }
+
+  /* ── NAVBAR ── */
+  .navbar { background: var(--navy); }
+  .navbar ul { list-style: none; display: flex; padding: 0 48px; }
+  .navbar ul li a {
+    display: block;
+    padding: 16px 30px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background .18s;
+  }
+  .navbar ul li.active a,
+  .navbar ul li a:hover { background: var(--blue); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 500px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(105deg,
+        rgba(8,18,48,.97)  0%,
+        rgba(12,25,58,.93) 42%,
+        rgba(18,35,70,.68) 68%,
+        rgba(26,50,85,.45) 100%),
+      linear-gradient(160deg, #0d2242 0%, #1a3a60 50%, #0a1a35 100%);
+  }
+  /* Industrial illustration overlay */
+  .hero-illustration {
+    position: absolute;
+    right: 0; top: 0;
+    width: 62%; height: 100%;
+    opacity: .22;
+    z-index: 1;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 70px 48px;
+    color: #fff;
+    max-width: 590px;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 16px; color: #c8d4e8; margin-bottom: 14px;
+  }
+  .eyebrow-dash { width: 38px; height: 2px; background: #fff; }
+  .hero h2 {
+    font-size: 52px; font-weight: 800;
+    line-height: 1.1; margin-bottom: 10px;
+  }
+  .hero-tagline {
+    font-size: 20px; color: var(--light-blue);
+    font-weight: 600; margin-bottom: 18px;
+  }
+  .hero p {
+    font-size: 15.5px; color: rgba(255,255,255,.76);
+    line-height: 1.75; margin-bottom: 34px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 5px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    text-decoration: none; border: 2px solid transparent;
+    transition: all .2s ease;
+  }
+  .btn-solid  { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .btn-solid:hover  { background: #1d4ed8; border-color: #1d4ed8; }
+  .btn-ghost  { background: transparent; color: #fff; border-color: #fff; }
+  .btn-ghost:hover  { background: rgba(255,255,255,.12); }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 72px 48px;
+    background: #fff;
+    text-align: center;
+  }
+  .section-eyebrow {
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 10px;
+  }
+  .section-eyebrow::before,
+  .section-eyebrow::after { content: ''; width: 42px; height: 2px; background: var(--blue); }
+  .services h2 { font-size: 36px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .services .sec-sub { font-size: 15px; color: #777; margin-bottom: 46px; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .card {
+    border: 1px solid #e2e8f5;
+    border-radius: 10px;
+    padding: 38px 22px;
+    transition: box-shadow .28s, transform .28s;
+  }
+  .card:hover {
+    box-shadow: 0 8px 30px rgba(37,99,235,.13);
+    transform: translateY(-5px);
+  }
+  .icon-circle {
+    width: 82px; height: 82px;
+    border-radius: 50%; background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 22px;
+  }
+  .card h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+  .card-rule { width: 34px; height: 3px; background: var(--blue); margin: 0 auto 14px; border-radius: 2px; }
+  .card p { font-size: 14px; color: #666; line-height: 1.72; }
+
+  /* ── FEATURES BAR ── */
+  .features-bar {
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .feat {
+    display: flex; align-items: center; gap: 16px;
+    padding: 22px 26px; color: #fff;
+    border-right: 1px solid rgba(255,255,255,.12);
+  }
+  .feat:last-child { border-right: none; }
+  .feat svg { flex-shrink: 0; width: 42px; height: 42px; }
+  .feat h4 { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+  .feat p  { font-size: 12.5px; color: rgba(255,255,255,.62); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="tb-left">
+    <svg width="12" height="15" viewBox="0 0 12 16" fill="none">
+      <path d="M6 0C3.24 0 1 2.24 1 5c0 3.75 5 11 5 11s5-7.25 5-11C11 2.24 8.76 0 6 0zm0 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z" fill="#fff"/>
+    </svg>
+    Serving Quality, Delivering Trust
+  </div>
+  <div class="tb-right">
+    <div class="tb-item">
+      <svg width="14" height="11" viewBox="0 0 14 11" fill="none">
+        <path d="M12.6 0H1.4C.63 0 0 .62 0 1.38v8.24C0 10.38.63 11 1.4 11h11.2c.77 0 1.4-.62 1.4-1.38V1.38C14 .62 13.37 0 12.6 0zm0 2.75L7 6.19 1.4 2.75V1.38L7 4.81l5.6-3.43v1.37z" fill="#fff"/>
+      </svg>
+      pritienterprises21@gmail.com
+    </div>
+    <div class="tb-item">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="#fff">
+        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+      </svg>
+      +91 98765 43210
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo-wrap">
+    <!-- PE Logo -->
+    <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+      <rect width="72" height="72" rx="5" fill="#eef2fc"/>
+      <!-- P -->
+      <text x="3" y="56" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#1a3264">P</text>
+      <!-- E overlapping -->
+      <text x="34" y="56" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#2563eb">E</text>
+      <!-- decorative water-wave -->
+      <path d="M5 60 Q13 66 22 62 Q31 58 40 62 Q49 66 58 62 Q64 59 68 62" stroke="#2563eb" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div class="logo-divider"></div>
+    <div>
+      <div class="brand-name">Priti Enterprises</div>
+      <div class="brand-sub">Cooling Tower &amp; ETP Solutions</div>
+    </div>
+  </div>
+  <div class="hdr-phone">
+    <div class="phone-circle">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff">
+        <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+      </svg>
+    </div>
+    <div>
+      <small>Call Us Now</small>
+      <strong>+91 98765 43210</strong>
+    </div>
+  </div>
+</header>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <ul>
+    <li class="active"><a href="#">Home</a></li>
+    <li><a href="#">About Us</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Our Work</a></li>
+    <li><a href="#">Gallery</a></li>
+    <li><a href="#">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Industrial SVG illustration (right side) -->
+  <svg class="hero-illustration" viewBox="0 0 560 500" fill="none" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <!-- Cooling tower 1 -->
+    <ellipse cx="150" cy="58" rx="72" ry="18" stroke="#80c4ff" stroke-width="3"/>
+    <path d="M78 58 Q92 180 110 440 H190 Q208 180 222 58" stroke="#80c4ff" stroke-width="3" fill="none"/>
+    <!-- Cooling tower 2 -->
+    <ellipse cx="320" cy="72" rx="62" ry="16" stroke="#80c4ff" stroke-width="3"/>
+    <path d="M258 72 Q270 200 286 440 H354 Q370 200 382 72" stroke="#80c4ff" stroke-width="3" fill="none"/>
+    <!-- Industrial box / ETP unit -->
+    <rect x="400" y="180" width="150" height="230" stroke="#80c4ff" stroke-width="3" rx="4"/>
+    <rect x="420" y="155" width="110" height="38" stroke="#80c4ff" stroke-width="2.5" rx="3"/>
+    <line x1="400" y1="270" x2="550" y2="270" stroke="#80c4ff" stroke-width="2"/>
+    <line x1="400" y1="345" x2="550" y2="345" stroke="#80c4ff" stroke-width="2"/>
+    <rect x="445" y="345" width="60" height="65" stroke="#80c4ff" stroke-width="2" rx="2"/>
+    <!-- Pipes -->
+    <line x1="60"  y1="380" x2="560" y2="380" stroke="#80c4ff" stroke-width="4"/>
+    <line x1="150" y1="310" x2="150" y2="440" stroke="#80c4ff" stroke-width="3"/>
+    <line x1="320" y1="325" x2="320" y2="440" stroke="#80c4ff" stroke-width="3"/>
+    <line x1="320" y1="380" x2="400" y2="380" stroke="#80c4ff" stroke-width="3"/>
+    <!-- Pipes with elbows -->
+    <path d="M550 380 L550 340 L560 340" stroke="#80c4ff" stroke-width="3" fill="none"/>
+    <!-- Tank circles on top -->
+    <circle cx="475" cy="142" r="18" stroke="#80c4ff" stroke-width="2.5" fill="none"/>
+    <circle cx="475" cy="142" r="10" stroke="#80c4ff" stroke-width="2" fill="none"/>
+    <!-- Steam lines -->
+    <path d="M140 30 Q144 18 140 6"  stroke="#80c4ff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M158 22 Q162 10 158 -2" stroke="#80c4ff" stroke-width="2" stroke-linecap="round"/>
+    <path d="M176 30 Q180 18 176 6"  stroke="#80c4ff" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="eyebrow-dash"></span>Welcome To</div>
+    <h2>Priti Enterprises</h2>
+    <div class="hero-tagline">All Work Related To Cooling Tower and ETP</div>
+    <p>We provide end-to-end solutions for Cooling Tower and ETP with experienced professionals and advanced technology.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn btn-solid">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12 3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m7.43-2.92c.04-.26.07-.53.07-.58s-.03-.32-.07-.58l1.76-1.38c.16-.12.2-.34.1-.52l-1.67-2.88c-.1-.18-.32-.25-.5-.18l-2.07.83c-.44-.34-.9-.62-1.41-.84l-.32-2.2c-.04-.2-.2-.34-.4-.34h-3.34c-.2 0-.35.14-.39.34l-.32 2.2c-.51.22-.97.5-1.41.84L4.5 8.55c-.18-.07-.4 0-.5.18L2.33 11.6c-.1.18-.06.4.1.52l1.76 1.38c-.04.26-.06.52-.06.58s.02.32.06.58l-1.76 1.38c-.16.12-.2.34-.1.52l1.67 2.88c.1.18.32.25.5.18l2.07-.83c.44.34.9.62 1.41.84l.32 2.2c.04.2.2.34.39.34h3.34c.2 0 .36-.14.4-.34l.32-2.2c.51-.22.97-.5 1.41-.84l2.07.83c.18.07.4 0 .5-.18l1.67-2.88c.1-.18.06-.4-.1-.52l-1.76-1.38z"/></svg>
+        Our Services
+      </a>
+      <a href="#" class="btn btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+        Contact Us
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="section-eyebrow">WHAT WE DO</div>
+  <h2>Our Services</h2>
+  <p class="sec-sub">We provide all types of services related to Cooling Tower and ETP.</p>
+  <div class="cards">
+
+    <!-- Cooling Tower -->
+    <div class="card">
+      <div class="icon-circle">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <!-- Tower body -->
+          <path d="M22 5C25 5 30 16 31 36H13C14 16 19 5 22 5Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+          <!-- Top ellipse -->
+          <ellipse cx="22" cy="5" rx="5" ry="2.5" fill="none" stroke="#fff" stroke-width="2"/>
+          <!-- Base box -->
+          <rect x="15" y="32" width="14" height="8" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/>
+          <!-- Horizontal separator -->
+          <line x1="13" y1="33" x2="31" y2="33" stroke="#fff" stroke-width="1.8"/>
+          <!-- Steam -->
+          <path d="M17 1.5 Q18.5 -1 17 -3.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M22 0   Q23.5 -2.5 22 -5"  stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M27 1.5 Q28.5 -1 27 -3.5"  stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Cooling Tower</h3>
+      <div class="card-rule"></div>
+      <p>Installation, Repairing, Servicing, Maintenance &amp; Annual Maintenance Contract (AMC).</p>
+    </div>
+
+    <!-- ETP Services -->
+    <div class="card">
+      <div class="icon-circle">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <!-- Three industrial tanks -->
+          <rect x="5"  y="22" width="10" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="17" y="16" width="10" height="22" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/>
+          <rect x="29" y="10" width="10" height="28" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/>
+          <!-- Dome tops -->
+          <path d="M6 22 Q10 17 14 22"  fill="none" stroke="#fff" stroke-width="1.8"/>
+          <path d="M18 16 Q22 11 26 16" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <path d="M30 10 Q34 5  38 10"  fill="none" stroke="#fff" stroke-width="1.8"/>
+          <!-- Ground line -->
+          <line x1="3" y1="38" x2="41" y2="38" stroke="#fff" stroke-width="2.2"/>
+          <!-- Connecting pipe -->
+          <line x1="15" y1="32" x2="17" y2="32" stroke="#fff" stroke-width="2"/>
+          <line x1="27" y1="30" x2="29" y2="30" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </div>
+      <h3>ETP Services</h3>
+      <div class="card-rule"></div>
+      <p>Installation, Operation, Servicing, Maintenance &amp; AMC for all types of ETP Plants.</p>
+    </div>
+
+    <!-- Spare Parts -->
+    <div class="card">
+      <div class="icon-circle">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <!-- Gear / settings icon -->
+          <circle cx="22" cy="22" r="6.5" fill="none" stroke="#fff" stroke-width="2.2"/>
+          <path d="M22 9V14M22 30V35M9 22H14M30 22H35" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M13 13L16.2 16.2M27.8 27.8L31 31M13 31L16.2 27.8M27.8 16.2L31 13" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Spare Parts</h3>
+      <div class="card-rule"></div>
+      <p>All types of Cooling Tower and ETP spare parts available with best quality.</p>
+    </div>
+
+    <!-- Maintenance -->
+    <div class="card">
+      <div class="icon-circle">
+        <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+          <!-- Head -->
+          <circle cx="22" cy="15" r="5.5" fill="none" stroke="#fff" stroke-width="2.2"/>
+          <!-- Hard hat brim -->
+          <path d="M13.5 15 Q13.5 8 22 8 Q30.5 8 30.5 15" fill="none" stroke="#fff" stroke-width="2.2"/>
+          <rect x="12.5" y="14.5" width="19" height="3.5" rx="1.75" fill="#fff" opacity=".9"/>
+          <!-- Body -->
+          <path d="M10 38 Q10 26 22 26 Q34 26 34 38" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Wrench detail -->
+          <path d="M27 29 L32 34" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="33.5" cy="35.5" r="2.5" fill="none" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </div>
+      <h3>Maintenance</h3>
+      <div class="card-rule"></div>
+      <p>Regular Maintenance, Breakdown Support &amp; 24/7 Customer Assistance.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES BAR -->
+<div class="features-bar">
+
+  <div class="feat">
+    <svg viewBox="0 0 42 42" fill="none">
+      <path d="M21 4L35 10.5V22C35 30 28 36.5 21 39.5C14 36.5 7 30 7 22V10.5Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M13 22L18.5 27.5L30 16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <h4>Quality Service</h4>
+      <p>We never compromise with quality.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <svg viewBox="0 0 42 42" fill="none">
+      <circle cx="15" cy="14" r="5"  fill="none" stroke="#fff" stroke-width="2.2"/>
+      <circle cx="27" cy="14" r="5"  fill="none" stroke="#fff" stroke-width="2.2"/>
+      <path d="M5 36 Q5 25 15 25 Q21 25 23 29" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M21 36 Q21 25 27 25 Q37 25 37 36" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h4>Expert Team</h4>
+      <p>Experienced &amp; skilled professionals.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <svg viewBox="0 0 42 42" fill="none">
+      <circle cx="21" cy="21" r="16" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <path d="M21 10V21L29 25" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div>
+      <h4>On Time Support</h4>
+      <p>We value your time and deadlines.</p>
+    </div>
+  </div>
+
+  <div class="feat">
+    <svg viewBox="0 0 42 42" fill="none">
+      <!-- Thumbs up -->
+      <path d="M13 19 L18 8 C19 5 22 5 22 9 L22 18 L30 18 C32 18 33 19 33 21 L31 32 C30.5 33.5 29 34 27 34 L13 34 L9 34 L9 19 Z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+      <rect x="6" y="19" width="5.5" height="15" rx="1.5" fill="none" stroke="#fff" stroke-width="2.2"/>
+    </svg>
+    <div>
+      <h4>Customer Satisfaction</h4>
+      <p>Customer satisfaction is our priority.</p>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
