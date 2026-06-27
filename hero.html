@@ -1,0 +1,704 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Priti Enterprises – Cooling Tower & ETP Solutions</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    :root{
+      --bg:#0a0e1a;
+      --bg2:#0f1525;
+      --bg3:#141b2d;
+      --card:#161d30;
+      --card2:#1c2540;
+      --border:#2a3558;
+      --accent:#4f8ef7;
+      --accent2:#7c5cf7;
+      --gold:#f5c842;
+      --text:#e8eaf6;
+      --muted:#8892b0;
+      --white:#fff;
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);}
+    a{text-decoration:none;color:inherit;}
+
+    /* GREETING BAR */
+    .greeting-bar{
+      background:linear-gradient(90deg,#0f1525,#1a2545,#0f1525);
+      border-bottom:1px solid var(--border);
+      display:flex;justify-content:space-between;align-items:center;
+      padding:10px 40px;font-size:13px;
+    }
+    .greeting-left{display:flex;align-items:center;gap:10px;}
+    .greeting-emoji{font-size:22px;animation:wave 2s infinite;}
+    @keyframes wave{0%,100%{transform:rotate(0deg);}25%{transform:rotate(18deg);}75%{transform:rotate(-10deg);}}
+    .greeting-text{color:var(--gold);font-weight:600;font-size:14px;}
+    .datetime-box{display:flex;gap:20px;align-items:center;}
+    .date-display,.time-display{
+      color:var(--muted);font-size:12px;
+      background:rgba(79,142,247,.08);
+      padding:4px 12px;border-radius:20px;
+      border:1px solid rgba(79,142,247,.2);
+    }
+    .time-display{color:var(--accent);font-weight:700;font-size:13px;}
+
+    /* TOPBAR */
+    .topbar{
+      background:#070b14;
+      display:flex;justify-content:flex-end;gap:28px;
+      padding:7px 40px;font-size:12px;border-bottom:1px solid var(--border);
+    }
+    .topbar a{color:var(--muted);transition:.2s;}
+    .topbar a:hover{color:var(--accent);}
+
+    /* NAV */
+    nav{
+      display:flex;align-items:center;justify-content:space-between;
+      background:rgba(10,14,26,.95);backdrop-filter:blur(12px);
+      padding:14px 40px;
+      border-bottom:1px solid var(--border);
+      position:sticky;top:0;z-index:999;
+    }
+    .logo{display:flex;align-items:center;gap:12px;}
+    .logo-icon{
+      width:50px;height:50px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      border-radius:14px;display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:900;font-size:18px;
+      box-shadow:0 0 18px rgba(79,142,247,.35);
+    }
+    .logo-text h1{font-size:19px;color:#fff;font-weight:800;letter-spacing:.3px;}
+    .logo-text p{font-size:11px;color:var(--muted);}
+    nav ul{list-style:none;display:flex;gap:24px;align-items:center;}
+    nav ul li a{color:var(--muted);font-weight:600;font-size:13px;transition:.2s;padding:4px 0;border-bottom:2px solid transparent;}
+    nav ul li a:hover{color:#fff;border-bottom-color:var(--accent);}
+    .nav-btn{
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#fff!important;padding:8px 18px;border-radius:8px;font-size:12px!important;
+      border-bottom:none!important;box-shadow:0 0 14px rgba(79,142,247,.3);
+      transition:box-shadow .2s!important;
+    }
+    .nav-btn:hover{box-shadow:0 0 22px rgba(79,142,247,.6)!important;}
+
+    /* SLIDESHOW */
+    .ss-wrap{position:relative;width:100%;height:540px;overflow:hidden;}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease-in-out;display:flex;align-items:center;justify-content:center;}
+    .slide.active{opacity:1;}
+    .slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;}
+    .slide-bg::after{content:'';position:absolute;inset:0;background:rgba(5,8,18,.65);}
+
+    /* Slide colour themes */
+    .s1{background:linear-gradient(135deg,#050818 0%,#0d1f4a 40%,#1a3a7a 100%);}
+    .s2{background:linear-gradient(135deg,#050e0a 0%,#0a2e1e 40%,#0f5c36 100%);}
+    .s3{background:linear-gradient(135deg,#0e0520 0%,#231054 40%,#4a1fa8 100%);}
+    .s4{background:linear-gradient(135deg,#140a00 0%,#3d1800 40%,#8a3800 100%);}
+
+    .hero-overlay{position:relative;z-index:2;text-align:center;padding:20px;color:#fff;}
+    .hero-overlay .tag{font-size:11px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;opacity:.9;}
+    .slide-icon{font-size:68px;margin-bottom:10px;line-height:1;filter:drop-shadow(0 0 18px rgba(255,255,255,.25));}
+    .hero-overlay h1{font-size:46px;font-weight:900;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6);margin-bottom:12px;line-height:1.1;}
+    .hero-overlay p{font-size:16px;color:rgba(220,232,255,.85);max-width:580px;margin:0 auto 26px;line-height:1.7;}
+    .hero-btns{display:flex;gap:14px;justify-content:center;}
+    .hero-btns a{padding:12px 28px;border-radius:8px;font-weight:700;font-size:14px;transition:.25s;}
+    .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 20px rgba(79,142,247,.4);}
+    .btn-primary:hover{box-shadow:0 0 32px rgba(79,142,247,.7);transform:translateY(-2px);}
+    .btn-outline{border:2px solid rgba(255,255,255,.6);color:#fff;}
+    .btn-outline:hover{background:rgba(255,255,255,.12);transform:translateY(-2px);}
+
+    /* progress bar */
+    .progress-bar{position:absolute;bottom:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;z-index:10;transition:width .1s linear;}
+
+    .slide-dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);z-index:10;display:flex;gap:8px;}
+    .dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;border:none;transition:.3s;}
+    .dot.active{background:var(--accent);transform:scale(1.4);box-shadow:0 0 8px var(--accent);}
+    .slide-arrow{
+      position:absolute;top:50%;transform:translateY(-50%);z-index:10;
+      background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.25);
+      color:#fff;width:42px;height:42px;border-radius:50%;font-size:18px;
+      cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;
+      backdrop-filter:blur(6px);
+    }
+    .slide-arrow:hover{background:rgba(79,142,247,.3);border-color:var(--accent);}
+    .arrow-prev{left:18px;} .arrow-next{right:18px;}
+
+    /* SECTION COMMON */
+    .section-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px;}
+    .section-title{font-size:32px;font-weight:800;color:#fff;margin-bottom:12px;}
+    .section-sub{color:var(--muted);font-size:15px;line-height:1.7;max-width:600px;margin:0 auto;}
+
+    /* WELCOME */
+    .welcome{text-align:center;padding:70px 40px 50px;background:var(--bg2);}
+    .welcome p{margin-bottom:28px;}
+    .w-btns{display:flex;gap:14px;justify-content:center;margin-top:10px;}
+    .w-btns a{padding:12px 28px;border-radius:8px;font-weight:700;font-size:14px;transition:.2s;}
+    .wb-p{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 0 16px rgba(79,142,247,.3);}
+    .wb-p:hover{box-shadow:0 0 28px rgba(79,142,247,.55);transform:translateY(-2px);}
+    .wb-o{border:2px solid var(--accent);color:var(--accent);}
+    .wb-o:hover{background:rgba(79,142,247,.1);transform:translateY(-2px);}
+
+    /* SERVICES */
+    .services{padding:70px 40px;text-align:center;background:var(--bg);}
+    .services .section-sub{margin-bottom:36px;}
+    .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;max-width:1080px;margin:0 auto;}
+    .svc-card{
+      background:var(--card);border-radius:16px;padding:34px 24px;
+      border:1px solid var(--border);
+      border-top:3px solid transparent;
+      background-clip:padding-box;
+      position:relative;overflow:hidden;
+      transition:transform .25s,box-shadow .25s;
+    }
+    .svc-card::before{
+      content:'';position:absolute;top:0;left:0;right:0;height:3px;
+      background:linear-gradient(90deg,var(--accent),var(--accent2));
+    }
+    .svc-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.4),0 0 20px rgba(79,142,247,.1);}
+    .svc-card .icon{font-size:38px;margin-bottom:16px;}
+    .svc-card h3{color:#fff;margin-bottom:10px;font-size:17px;font-weight:700;}
+    .svc-card p{color:var(--muted);font-size:13px;line-height:1.7;}
+
+    /* WHY US */
+    .why{background:var(--bg3);padding:60px 40px;text-align:center;}
+    .why .section-title{margin-bottom:36px;}
+    .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;max-width:960px;margin:0 auto;}
+    .why-card{
+      background:var(--card2);border-radius:14px;padding:28px 18px;
+      border:1px solid var(--border);transition:transform .2s,box-shadow .2s;
+    }
+    .why-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(79,142,247,.12);}
+    .why-card .icon{font-size:34px;margin-bottom:12px;}
+    .why-card h3{font-size:16px;color:#fff;margin-bottom:7px;font-weight:700;}
+    .why-card p{font-size:12px;color:var(--muted);line-height:1.6;}
+
+    /* CONTACT FORM */
+    .contact-section{padding:70px 40px;background:var(--bg2);text-align:center;}
+    .contact-section .section-sub{margin-bottom:40px;}
+    .contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:36px;max-width:960px;margin:0 auto;text-align:left;}
+    .contact-info{display:flex;flex-direction:column;gap:16px;}
+    .c-info-card{
+      background:var(--card);border-radius:14px;padding:22px 20px;
+      border:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;
+      transition:border-color .2s;
+    }
+    .c-info-card:hover{border-color:var(--accent);}
+    .c-info-icon{font-size:26px;flex-shrink:0;}
+    .c-info-text h4{color:#fff;font-size:14px;font-weight:700;margin-bottom:4px;}
+    .c-info-text a,.c-info-text p{color:var(--muted);font-size:13px;}
+    .c-info-text a:hover{color:var(--accent);}
+
+    /* FORM */
+    .contact-form{background:var(--card);border-radius:16px;padding:32px 28px;border:1px solid var(--border);}
+    .form-title{font-size:20px;font-weight:800;color:#fff;margin-bottom:6px;}
+    .form-sub{font-size:13px;color:var(--muted);margin-bottom:24px;}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+    .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+    .form-group label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.5px;}
+    .form-group input,.form-group textarea,.form-group select{
+      background:var(--bg);border:1px solid var(--border);
+      border-radius:8px;padding:11px 14px;
+      color:var(--text);font-size:14px;font-family:inherit;
+      transition:border-color .2s,box-shadow .2s;outline:none;
+    }
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+      border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,142,247,.12);
+    }
+    .form-group textarea{resize:vertical;min-height:100px;}
+    .form-group select option{background:#141b2d;}
+    .submit-btn{
+      width:100%;padding:13px;border-radius:8px;border:none;cursor:pointer;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#fff;font-size:15px;font-weight:700;
+      box-shadow:0 0 18px rgba(79,142,247,.3);
+      transition:box-shadow .2s,transform .2s;font-family:inherit;
+    }
+    .submit-btn:hover{box-shadow:0 0 30px rgba(79,142,247,.55);transform:translateY(-2px);}
+
+    /* THANK YOU CARD */
+    .thankyou-card{
+      display:none;
+      background:var(--card);border-radius:16px;padding:50px 32px;
+      border:1px solid rgba(79,142,247,.3);text-align:center;
+      animation:fadeIn .6s ease;
+    }
+    @keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+    .ty-icon{font-size:64px;margin-bottom:16px;animation:pop .5s ease;}
+    @keyframes pop{0%{transform:scale(0);}70%{transform:scale(1.15);}100%{transform:scale(1);}}
+    .ty-title{font-size:26px;font-weight:900;color:#fff;margin-bottom:10px;}
+    .ty-name{color:var(--accent);font-size:22px;}
+    .ty-msg{color:var(--muted);font-size:15px;line-height:1.7;max-width:400px;margin:0 auto 24px;}
+    .ty-back{
+      display:inline-block;padding:11px 26px;border-radius:8px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      color:#fff;font-weight:700;cursor:pointer;border:none;font-family:inherit;font-size:14px;
+      box-shadow:0 0 16px rgba(79,142,247,.3);transition:.2s;
+    }
+    .ty-back:hover{box-shadow:0 0 28px rgba(79,142,247,.5);transform:translateY(-2px);}
+
+    /* CLIENTS */
+    .clients-section{padding:70px 40px;background:var(--bg);text-align:center;overflow:hidden;}
+    .clients-section .section-sub{margin-bottom:48px;}
+    .clients-marquee-wrap{position:relative;overflow:hidden;width:100%;}
+    .clients-marquee-wrap::before,.clients-marquee-wrap::after{
+      content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;
+    }
+    .clients-marquee-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
+    .clients-marquee-wrap::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent);}
+    .clients-track{display:flex;gap:28px;width:max-content;animation:marquee 28s linear infinite;}
+    .clients-track:hover{animation-play-state:paused;}
+    @keyframes marquee{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+    .client-card{
+      background:var(--card);border:1px solid var(--border);
+      border-radius:16px;padding:24px 28px;
+      display:flex;flex-direction:column;align-items:center;gap:14px;
+      min-width:180px;max-width:180px;
+      transition:border-color .3s,box-shadow .3s,transform .3s;
+      cursor:default;
+    }
+    .client-card:hover{
+      border-color:var(--accent);
+      box-shadow:0 0 24px rgba(79,142,247,.18),0 8px 32px rgba(0,0,0,.4);
+      transform:translateY(-6px);
+    }
+    .client-logo{width:72px;height:72px;border-radius:12px;object-fit:contain;background:#fff;padding:6px;}
+    .client-logo-fallback{
+      width:72px;height:72px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      display:flex;align-items:center;justify-content:center;
+      font-size:22px;font-weight:900;color:#fff;letter-spacing:-1px;
+      box-shadow:0 0 14px rgba(79,142,247,.3);
+    }
+    .client-name{font-size:12px;color:var(--muted);font-weight:600;text-align:center;line-height:1.4;letter-spacing:.3px;}
+    .client-industry{font-size:10px;color:rgba(79,142,247,.7);text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+    .clients-stats{display:flex;gap:32px;justify-content:center;margin-top:48px;flex-wrap:wrap;}
+    .stat-item{text-align:center;}
+    .stat-num{font-size:36px;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .stat-label{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.5px;}
+
+    /* FOOTER */
+    footer{background:#04070f;color:var(--muted);text-align:center;padding:24px 20px;font-size:12px;border-top:1px solid var(--border);}
+    footer strong{color:#fff;}
+    footer .f-links{display:flex;gap:20px;justify-content:center;margin-bottom:10px;}
+    footer .f-links a{color:var(--muted);font-size:12px;}
+    footer .f-links a:hover{color:var(--accent);}
+  </style>
+</head>
+<body>
+
+  <!-- GREETING BAR -->
+  <div class="greeting-bar">
+    <div class="greeting-left">
+      <span class="greeting-emoji" id="greet-emoji">👋</span>
+      <span class="greeting-text" id="greet-text">Good Morning!</span>
+    </div>
+    <div class="datetime-box">
+      <span class="date-display" id="date-display">—</span>
+      <span class="time-display" id="time-display">—</span>
+    </div>
+  </div>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <a href="mailto:pritienterprises21@gmail.com">✉ pritienterprises21@gmail.com</a>
+    <a href="tel:+919876543210">📞 +91 98765 43210</a>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">
+      <div class="logo-icon">PE</div>
+      <div class="logo-text">
+        <h1>Priti Enterprises</h1>
+        <p>Cooling Tower & ETP Solutions</p>
+      </div>
+    </div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="tel:+919876543210" class="nav-btn">📞 Call Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- SLIDESHOW -->
+  <section class="ss-wrap" id="home">
+
+    <div class="slide active">
+      <div class="slide-bg s1"></div>
+      <div class="hero-overlay">
+        <div class="slide-icon">🏗️</div>
+        <div class="tag">Welcome To</div>
+        <h1>Priti Enterprises</h1>
+        <p>End-to-end Cooling Tower & ETP solutions with experienced professionals and advanced technology.</p>
+        <div class="hero-btns">
+          <a href="#services" class="btn-primary">Explore Services</a>
+          <a href="#contact" class="btn-outline">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-bg s2"></div>
+      <div class="hero-overlay">
+        <div class="slide-icon">💧</div>
+        <div class="tag">ETP Solutions</div>
+        <h1>Effluent Treatment Plants</h1>
+        <p>Installation, Operation, Servicing, Maintenance & AMC for all types of ETP Plants.</p>
+        <div class="hero-btns">
+          <a href="#services" class="btn-primary">Our Services</a>
+          <a href="#contact" class="btn-outline">Contact Us</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-bg s3"></div>
+      <div class="hero-overlay">
+        <div class="slide-icon">⚙️</div>
+        <div class="tag">Spare Parts & Equipment</div>
+        <h1>Premium Quality Parts</h1>
+        <p>All types of Cooling Tower and ETP spare parts available with best quality and fastest delivery.</p>
+        <div class="hero-btns">
+          <a href="#services" class="btn-primary">View Parts</a>
+          <a href="#contact" class="btn-outline">Enquire Now</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <div class="slide-bg s4"></div>
+      <div class="hero-overlay">
+        <div class="slide-icon">🔧</div>
+        <div class="tag">Maintenance & Support</div>
+        <h1>24/7 Expert Support</h1>
+        <p>Regular Maintenance, Breakdown Support & round-the-clock customer assistance for your peace of mind.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn-primary">Book Service</a>
+          <a href="#about" class="btn-outline">About Us</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="progress-bar" id="progress-bar"></div>
+    <button class="slide-arrow arrow-prev" id="prev">&#8592;</button>
+    <button class="slide-arrow arrow-next" id="next">&#8594;</button>
+    <div class="slide-dots">
+      <button class="dot active" data-i="0"></button>
+      <button class="dot" data-i="1"></button>
+      <button class="dot" data-i="2"></button>
+      <button class="dot" data-i="3"></button>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="welcome" id="about">
+    <span class="section-label">About Us</span>
+    <h2 class="section-title">Welcome To Priti Enterprises</h2>
+    <p class="section-sub">We provide end-to-end solutions for Cooling Tower and ETP with experienced professionals and advanced technology. Quality, reliability, and customer satisfaction are at the heart of everything we do.</p>
+    <div class="w-btns">
+      <a href="#services" class="wb-p">Our Services</a>
+      <a href="#contact" class="wb-o">Contact Us</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <span class="section-label">What We Do</span>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">We provide all types of services related to Cooling Tower and ETP.</p>
+    <br>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <div class="icon">🏗️</div>
+        <h3>Cooling Tower</h3>
+        <p>Installation, Repairing, Servicing, Maintenance & Annual Maintenance Contract (AMC).</p>
+      </div>
+      <div class="svc-card">
+        <div class="icon">💧</div>
+        <h3>ETP Services</h3>
+        <p>Installation, Operation, Servicing, Maintenance & AMC for all types of ETP Plants.</p>
+      </div>
+      <div class="svc-card">
+        <div class="icon">⚙️</div>
+        <h3>Spare Parts</h3>
+        <p>All types of Cooling Tower and ETP spare parts available with best quality.</p>
+      </div>
+      <div class="svc-card">
+        <div class="icon">🔧</div>
+        <h3>Maintenance</h3>
+        <p>Regular Maintenance, Breakdown Support & 24/7 Customer Assistance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why">
+    <span class="section-label">Why Us</span>
+    <h2 class="section-title">Why Choose Priti Enterprises?</h2>
+    <div class="why-grid">
+      <div class="why-card"><div class="icon">🏅</div><h3>Quality Service</h3><p>We never compromise with quality in any aspect of our work.</p></div>
+      <div class="why-card"><div class="icon">👷</div><h3>Expert Team</h3><p>Experienced & skilled professionals with years of industry expertise.</p></div>
+      <div class="why-card"><div class="icon">⏱️</div><h3>On Time Support</h3><p>We value your time and always meet our commitments and deadlines.</p></div>
+      <div class="why-card"><div class="icon">⭐</div><h3>Customer First</h3><p>Customer satisfaction is our top priority and our greatest achievement.</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <span class="section-label">Get In Touch</span>
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-sub">Fill in your requirement below and our team will get back to you shortly.</p>
+
+    <div class="contact-layout">
+
+      <!-- Info cards -->
+      <div class="contact-info">
+        <div class="c-info-card">
+          <div class="c-info-icon">📞</div>
+          <div class="c-info-text">
+            <h4>Phone</h4>
+            <a href="tel:+919876543210">+91 98765 43210</a>
+          </div>
+        </div>
+        <div class="c-info-card">
+          <div class="c-info-icon">✉️</div>
+          <div class="c-info-text">
+            <h4>Email</h4>
+            <a href="mailto:pritienterprises21@gmail.com">pritienterprises21@gmail.com</a>
+          </div>
+        </div>
+        <div class="c-info-card">
+          <div class="c-info-icon">📍</div>
+          <div class="c-info-text">
+            <h4>Location</h4>
+            <p>India</p>
+          </div>
+        </div>
+        <div class="c-info-card">
+          <div class="c-info-icon">🕐</div>
+          <div class="c-info-text">
+            <h4>Working Hours</h4>
+            <p>Mon – Sat: 9:00 AM – 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div id="form-wrap">
+        <div class="contact-form">
+          <div class="form-title">Send Your Requirement</div>
+          <div class="form-sub">We'll respond within 24 hours.</div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>FULL NAME *</label>
+              <input type="text" id="f-name" placeholder="Your name" />
+            </div>
+            <div class="form-group">
+              <label>COMPANY NAME</label>
+              <input type="text" id="f-company" placeholder="Company (optional)" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>PHONE NUMBER *</label>
+              <input type="tel" id="f-phone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="form-group">
+              <label>EMAIL ADDRESS *</label>
+              <input type="email" id="f-email" placeholder="you@email.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>SERVICE REQUIRED</label>
+            <select id="f-service">
+              <option value="">— Select a Service —</option>
+              <option>Cooling Tower Installation</option>
+              <option>Cooling Tower Repair / Servicing</option>
+              <option>Cooling Tower AMC</option>
+              <option>ETP Installation</option>
+              <option>ETP Operation & Maintenance</option>
+              <option>ETP AMC</option>
+              <option>Spare Parts Supply</option>
+              <option>Breakdown / Emergency Support</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>YOUR REQUIREMENT *</label>
+            <textarea id="f-msg" placeholder="Describe your requirement in detail..."></textarea>
+          </div>
+
+          <button class="submit-btn" onclick="submitForm()">🚀 Submit Requirement</button>
+        </div>
+
+        <!-- THANK YOU -->
+        <div class="thankyou-card" id="thankyou-card">
+          <div class="ty-icon">🎉</div>
+          <div class="ty-title">Thank You, <span class="ty-name" id="ty-name">Friend</span>!</div>
+          <p class="ty-msg">
+            Your requirement has been received successfully.<br>
+            Our team will contact you on <strong id="ty-contact" style="color:var(--accent)"></strong> within 24 hours.<br><br>
+            We look forward to serving you! 🙏
+          </p>
+          <button class="ty-back" onclick="resetForm()">← Submit Another Enquiry</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="clients-section" id="clients">
+    <span class="section-label">Trusted By</span>
+    <h2 class="section-title">Our Valued Clients</h2>
+    <p class="section-sub">We are proud to have served leading companies across pharmaceuticals, manufacturing, plastics, metals and food industries. Their trust is our greatest achievement.</p>
+    <div class="clients-marquee-wrap">
+      <div class="clients-track" id="clients-track"></div>
+    </div>
+    <div class="clients-stats">
+      <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Happy Clients</div></div>
+      <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+      <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Projects Completed</div></div>
+      <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Support Available</div></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="f-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <p>&copy; 2024 <strong>Priti Enterprises</strong>. All Rights Reserved. | Cooling Tower & ETP Solutions</p>
+    <p style="margin-top:5px;color:#4a5470;">Serving Quality, Delivering Trust</p>
+  </footer>
+
+  <script>
+    /* ---- DATE / TIME / GREETING ---- */
+    function updateClock(){
+      const now = new Date();
+      const h = now.getHours();
+      const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const dateStr = days[now.getDay()] + ', ' + now.getDate() + ' ' + months[now.getMonth()] + ' ' + now.getFullYear();
+      const timeStr = now.toLocaleTimeString('en-IN', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+      document.getElementById('date-display').textContent = dateStr;
+      document.getElementById('time-display').textContent = timeStr;
+
+      let emoji, msg;
+      if(h >= 5 && h < 12)       { emoji='🌅'; msg='Good Morning! Have a Wonderful Day'; }
+      else if(h >= 12 && h < 17) { emoji='☀️'; msg='Good Afternoon! Hope Your Day is Great'; }
+      else if(h >= 17 && h < 21) { emoji='🌆'; msg='Good Evening! Welcome Back'; }
+      else                        { emoji='🌙'; msg='Good Night! Thank You for Visiting'; }
+
+      document.getElementById('greet-emoji').textContent = emoji;
+      document.getElementById('greet-text').textContent = msg;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    /* ---- SLIDESHOW ---- */
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots   = document.querySelectorAll('.dot');
+    const INTERVAL = 4500;
+    let timer, progTimer, progWidth = 0;
+    const bar = document.getElementById('progress-bar');
+
+    function showSlide(n){
+      slides[cur].classList.remove('active');
+      dots[cur].classList.remove('active');
+      cur = (n + slides.length) % slides.length;
+      slides[cur].classList.add('active');
+      dots[cur].classList.add('active');
+      resetProgress();
+    }
+
+    function resetProgress(){
+      clearInterval(progTimer);
+      progWidth = 0;
+      bar.style.width = '0%';
+      bar.style.transition = 'none';
+      setTimeout(()=>{
+        bar.style.transition = 'width '+INTERVAL+'ms linear';
+        bar.style.width = '100%';
+      }, 50);
+    }
+
+    function startAuto(){
+      clearInterval(timer);
+      timer = setInterval(()=>showSlide(cur+1), INTERVAL);
+      resetProgress();
+    }
+
+    document.getElementById('prev').onclick = ()=>{ showSlide(cur-1); startAuto(); };
+    document.getElementById('next').onclick = ()=>{ showSlide(cur+1); startAuto(); };
+    dots.forEach(d => d.addEventListener('click', ()=>{ showSlide(+d.dataset.i); startAuto(); }));
+    startAuto();
+
+    /* ---- FORM ---- */
+    function submitForm(){
+      const name    = document.getElementById('f-name').value.trim();
+      const phone   = document.getElementById('f-phone').value.trim();
+      const email   = document.getElementById('f-email').value.trim();
+      const msg     = document.getElementById('f-msg').value.trim();
+
+      if(!name)  { alert('Please enter your full name.'); return; }
+      if(!phone && !email) { alert('Please enter your phone number or email address.'); return; }
+      if(!msg)   { alert('Please describe your requirement.'); return; }
+
+      document.getElementById('ty-name').textContent = name;
+      document.getElementById('ty-contact').textContent = phone || email;
+      document.querySelector('.contact-form').style.display = 'none';
+      document.getElementById('thankyou-card').style.display = 'block';
+    }
+
+    /* ---- CLIENTS MARQUEE ---- */
+    const clients = [
+      { name:'Corob India\nPrivate Limited', industry:'Coatings & Chemicals', abbr:'CI',  logo:'https://logo.clearbit.com/corob.com' },
+      { name:'Time Techno\nPlast',           industry:'Plastics & Packaging',  abbr:'TTP', logo:'https://logo.clearbit.com/timetechnoplast.com' },
+      { name:'Mercure Metals',               industry:'Metal Industry',         abbr:'MM',  logo:'' },
+      { name:'Metal Gems',                   industry:'Metal Industry',         abbr:'MG',  logo:'' },
+      { name:'Zen Pharma',                   industry:'Pharmaceuticals',        abbr:'ZP',  logo:'https://logo.clearbit.com/zenpharma.com' },
+      { name:'Balaji Wafers',                industry:'Food & Beverages',       abbr:'BW',  logo:'https://logo.clearbit.com/balajiwafers.com' },
+      { name:'SDP Industries',               industry:'Manufacturing',          abbr:'SDP', logo:'' },
+    ];
+
+    function buildCard(c){
+      const div = document.createElement('div');
+      div.className = 'client-card';
+      const logoHtml = c.logo
+        ? `<img class="client-logo" src="${c.logo}" alt="${c.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+           <div class="client-logo-fallback" style="display:none">${c.abbr}</div>`
+        : `<div class="client-logo-fallback">${c.abbr}</div>`;
+      div.innerHTML = `${logoHtml}
+        <div>
+          <div class="client-name">${c.name.replace('\n','<br>')}</div>
+          <div class="client-industry">${c.industry}</div>
+        </div>`;
+      return div;
+    }
+
+    const track = document.getElementById('clients-track');
+    // render twice for seamless loop
+    [...clients,...clients].forEach(c => track.appendChild(buildCard(c)));
+
+    function resetForm(){
+      document.querySelector('.contact-form').style.display = 'block';
+      document.getElementById('thankyou-card').style.display = 'none';
+      ['f-name','f-company','f-phone','f-email','f-msg'].forEach(id => document.getElementById(id).value='');
+      document.getElementById('f-service').selectedIndex = 0;
+    }
+  </script>
+
+</body>
+</html>
